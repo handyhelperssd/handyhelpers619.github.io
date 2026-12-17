@@ -535,7 +535,15 @@
   .hero-proof { margin-top: 1.1rem; }
   .hero-proof a { color: var(--gold-light); font-size: 0.9rem; text-underline-offset: 0.2em; }
   .form-card .form-hint { margin: 0.4rem 0 0; font-size: 0.8rem; }
-  section[id] { scroll-margin-top: 4rem; }
+  section[id], #text-quote { scroll-margin-top: 5rem; }
+  .text-quote { margin: 1rem 0 1.6rem; padding: 1.15rem; border: 1px solid #e8d8be; border-radius: 10px; background: #fff; }
+  .text-quote h3 { color: var(--navy); margin-bottom: 0.35rem; font-size: 1.15rem; }
+  .contact-info .text-quote p { margin: 0.35rem 0 0.85rem; line-height: 1.5; }
+  .text-quote-number { display: inline-block; color: var(--navy); font-weight: 700; font-size: 1.05rem; user-select: all; }
+  .text-quote-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.8rem; }
+  .text-quote-actions a, .text-quote-actions button { min-height: 44px; padding: 0.65rem 0.9rem; font: inherit; font-weight: 700; }
+  .text-quote-copy { background: #fff; color: var(--navy); border: 1px solid var(--navy); border-radius: 6px; cursor: pointer; }
+  .contact-info .text-quote .copy-status { margin: 0.55rem 0 0; color: var(--navy); font-size: 0.88rem; }
 
   @media (max-width: 768px) {
     .nav-links { display: none; }
@@ -576,7 +584,7 @@
     <p class="hero-sub">Need a TV mounted, furniture assembled, or a list of small repairs knocked out in one visit? Tell us what you need and where you’re located.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Get a Free Quote</a>
-      <a href="sms:+16196576172" class="btn-outline">Text Photos for a Quote</a>
+      <a href="#text-quote" class="btn-outline">Text Photos for a Quote</a>
     </div>
     <p class="scope-note"><strong>Not a licensed contractor.</strong> Minor repair and installation work only: under $1,000 total, including labor, materials and fees; no permit required; performed without employees or helpers.</p>
     <p class="hero-proof"><a href="#reviews">★★★★★ Read what San Diego customers say</a></p>
@@ -829,6 +837,16 @@
       <span class="section-label">Get in Touch</span>
       <h2 class="section-title">Get Your<br>Free Quote!</h2>
       <p>Share some information about your project and we'll do our best to find the right solution for you. Include the location and describe the whole job so we can check whether it’s in scope.</p>
+      <div id="text-quote" class="text-quote" tabindex="-1">
+        <h3>Text Photos for a Quote</h3>
+        <p>Text a few photos, your ZIP code, and a short description of the job to:</p>
+        <span class="text-quote-number">(619) 657-6172</span>
+        <div class="text-quote-actions">
+          <a href="sms:+16196576172" class="btn-primary">Open Messages</a>
+          <button type="button" class="text-quote-copy" id="copy-text-number" hidden>Copy Number</button>
+        </div>
+        <p id="text-copy-status" class="copy-status" role="status" hidden></p>
+      </div>
       <div class="contact-detail">
         <span class="icon">📞</span>
         <a href="tel:6196576172">(619) 657-6172</a>
@@ -974,6 +992,21 @@
     const isOpen = item.classList.contains('open');
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
     if (!isOpen) item.classList.add('open');
+  }
+
+  const copyTextNumber = document.getElementById('copy-text-number');
+  if (copyTextNumber && navigator.clipboard?.writeText) {
+    copyTextNumber.hidden = false;
+    copyTextNumber.addEventListener('click', async () => {
+      const message = document.getElementById('text-copy-status');
+      try {
+        await navigator.clipboard.writeText('6196576172');
+        message.textContent = 'Number copied.';
+      } catch {
+        message.textContent = 'Copy the number shown above to start a text.';
+      }
+      message.hidden = false;
+    });
   }
 
   // Formspree form submit
